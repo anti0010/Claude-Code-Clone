@@ -1,0 +1,13 @@
+kind = "web"
+previewPath = "/"
+title = "Free Claude Code"
+version = "1.0.0"
+id = "freeClaudeCode001"
+
+[[services]]
+localPort = 8000
+name = "Free Claude Code"
+paths = ["/"]
+
+[services.development]
+run = "cd /home/runner/workspace/free-claude-code && PORT=8000 /home/runner/workspace/.local/share/../bin/uv run uvicorn server:app --host 0.0.0.0 --port 8000 --timeout-graceful-shutdown 5"

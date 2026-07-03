@@ -1,8 +1,24 @@
 kind = "api"
-previewPath = "/api" # TODO - should be excluded from preview in the first place
-title = "API Server"
+previewPath = "/"
+title = "Free Claude Code"
 version = "1.0.0"
 id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 8000
+name = "Free Claude Code"
+paths = ["/"]
+
+[services.development]
+run = "cd /home/runner/workspace/free-claude-code && PORT=8000 /home/runner/workspace/.local/share/../bin/uv run uvicorn server:app --host 0.0.0.0 --port 8000 --timeout-graceful-shutdown 5"
+
+[services.production]
+
+[services.production.run]
+args = ["bash", "-c", "cd /home/runner/workspace/free-claude-code && /home/runner/workspace/.local/share/../bin/uv run uvicorn server:app --host 0.0.0.0 --port 8000 --timeout-graceful-shutdown 5"]
+
+[services.production.run.env]
+PORT = "8000"
 
 [[services]]
 localPort = 8080
@@ -21,7 +37,6 @@ args = ["pnpm", "--filter", "@workspace/api-server", "run", "build"]
 NODE_ENV = "production"
 
 [services.production.run]
-# we don't run through pnpm to make startup faster in production
 args = ["node", "--enable-source-maps", "artifacts/api-server/dist/index.mjs"]
 
 [services.production.run.env]
