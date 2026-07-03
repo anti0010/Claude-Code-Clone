@@ -29,8 +29,8 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd /home/runner/workspace/free-claude-code && PORT=8000 /home/runner/workspace/.local/share/../bin/uv run uvicorn server:app --host 0.0.0.0 --port 8000 --timeout-graceful-shutdown 5"
-waitForPort = 8000
+args = "cd /home/runner/workspace/free-claude-code && PORT=8099 /home/runner/workspace/.local/share/../bin/uv run uvicorn server:app --host 0.0.0.0 --port 8099 --timeout-graceful-shutdown 5"
+waitForPort = 8099
 
 [agent]
 stack = "PNPM_WORKSPACE"
