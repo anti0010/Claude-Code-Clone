@@ -101,6 +101,12 @@ def create_app(*, lifespan_enabled: bool = True) -> FastAPI:
     @app.middleware("http")
     async def trace_http_correlation(request: Request, call_next):
         """Attach HTTP identifiers and optional Claude session id to logs."""
+        # Redirect browser GET / to /admin
+        if request.method == "GET" and request.url.path == "/":
+            accept = request.headers.get("accept", "")
+            if "text/html" in accept:
+                from fastapi.responses import RedirectResponse
+                return RedirectResponse(url="/admin", status_code=302)
         claude_sid = extract_claude_session_id_from_headers(request.headers)
         with logger.contextualize(
             http_method=request.method,
